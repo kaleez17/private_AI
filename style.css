@@ -1,0 +1,146 @@
+/* --- KUTTY AI: TOXIC CARBON DESIGN (FULL) --- */
+:root {
+    --neon-green: #39ff14;
+    --toxic-yellow: #ccff00;
+    --bg-black: #020205;
+    --carbon: #0a0a0a;
+    --crimson: #ff003c;
+    --border: rgba(255, 255, 255, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Consolas', 'Courier New', monospace; }
+
+body { background: var(--bg-black); color: white; height: 100vh; overflow: hidden; }
+
+/* THE CORE ENTITY (BACKGROUND) */
+.ai-viewport { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.core-container { 
+    position: absolute; width: 500px; height: 500px; 
+    display: flex; justify-content: center; align-items: center; 
+    z-index: 1; pointer-events: none; /* Allows clicks to pass through */
+}
+
+.core-brain { 
+    width: 110px; height: 110px; 
+    background: radial-gradient(circle, var(--neon-green), #004411); 
+    border-radius: 50%; 
+    box-shadow: 0 0 70px var(--neon-green), inset 0 0 20px rgba(255,255,255,0.3); 
+    animation: breathe 4s infinite ease-in-out; 
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.core-ring { 
+    position: absolute; width: 240px; height: 240px; 
+    border: 1px solid var(--neon-green); 
+    border-radius: 40% 60% 65% 35% / 40% 45% 55% 60%; 
+    animation: rotateCore 12s infinite linear; 
+    opacity: 0.2; 
+}
+
+.core-ring.secondary { 
+    width: 280px; height: 280px; 
+    border-color: var(--toxic-yellow); 
+    animation: rotateCore 18s infinite linear reverse; 
+    opacity: 0.1; 
+}
+
+.voice-wave { 
+    position: absolute; width: 110px; height: 110px; 
+    border: 2px solid var(--neon-green); border-radius: 50%; 
+    opacity: 0; pointer-events: none; 
+}
+
+.speaking .voice-wave { animation: voiceRipple 1s infinite; }
+#wave-2 { animation-delay: 0.5s; }
+
+@keyframes voiceRipple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(3.5); opacity: 0; border-width: 1px; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); filter: blur(2px); opacity: 0.8; } 50% { transform: scale(1.25); filter: blur(0px); opacity: 1; } }
+@keyframes rotateCore { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* INTERFACE STRUCTURE (FOREGROUND) */
+.interface-overlay { 
+    position: absolute; top: 0; left: 0;
+    z-index: 10; width: 100%; height: 100%; 
+    display: flex; background: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(2px);
+    pointer-events: auto; /* Required for interaction */
+}
+
+.main-container { flex: 1; display: flex; flex-direction: column; position: relative; z-index: 20; }
+
+.header { padding: 40px 60px; display: flex; justify-content: space-between; align-items: flex-start; }
+.glitch-text { font-size: 26px; letter-spacing: 12px; font-weight: 900; color: var(--toxic-yellow); text-transform: uppercase; }
+.status { font-size: 10px; color: #444; margin-top: 10px; }
+.ram-meter { font-size: 9px; color: var(--neon-green); border: 1px solid var(--neon-green); padding: 5px 12px; border-radius: 20px; }
+
+/* CHAT FEED */
+.chat-feed { flex: 1; overflow-y: auto; padding: 0 60px 40px 60px; display: flex; flex-direction: column; gap: 30px; }
+.msg { padding: 25px; max-width: 85%; line-height: 1.8; font-size: 14px; white-space: pre-wrap; transition: 0.3s; position: relative; }
+.user { align-self: flex-end; color: #777; border-right: 4px solid #333; background: rgba(255,255,255,0.01); }
+.ai { align-self: flex-start; color: var(--neon-green); border-left: 4px solid var(--neon-green); background: rgba(57, 255, 20, 0.02); box-shadow: 20px 20px 40px rgba(0,0,0,0.5); }
+
+/* INPUT SYSTEM - THE FIX IS HERE (Z-INDEX 100) */
+.input-area { padding: 40px 60px; position: relative; z-index: 100; }
+.input-wrapper { display: flex; background: #000; border: 1px solid #111; padding: 8px; border-radius: 4px; align-items: center; }
+.terminal-prefix { color: #333; font-size: 12px; padding-left: 20px; }
+#user-input { 
+    flex: 1; background: transparent; border: none; color: #fff; 
+    padding: 18px; outline: none; font-size: 16px; 
+    caret-color: var(--neon-green);
+    position: relative; z-index: 101; 
+}
+#execute-btn { 
+    background: var(--toxic-yellow); border: none; 
+    padding: 15px 45px; color: #000; font-weight: 900; 
+    cursor: pointer; transition: 0.3s; letter-spacing: 2px; 
+    position: relative; z-index: 101;
+}
+#execute-btn:hover { background: #fff; box-shadow: 0 0 30px var(--toxic-yellow); }
+
+/* SIDEBAR & HISTORY PANEL */
+.side-bar-right { 
+    width: 80px; border-left: 1px solid var(--border); 
+    display: flex; flex-direction: column; align-items: center; 
+    padding: 50px 0; background: var(--carbon); position: relative; z-index: 50;
+}
+.active-dot { width: 10px; height: 10px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 15px var(--neon-green); margin-bottom: 50px; }
+.label { writing-mode: vertical-rl; color: #444; font-size: 12px; letter-spacing: 8px; cursor: pointer; font-weight: bold; }
+.label:hover { color: var(--toxic-yellow); }
+
+.history-drawer { 
+    position: absolute; right: 80px; top: 0; height: 100%; width: 350px; 
+    background: #000; border-left: 1px solid var(--border); 
+    transform: translateX(100%); transition: 0.6s cubic-bezier(0.85, 0, 0.15, 1); 
+    visibility: hidden; padding: 40px; z-index: 1000;
+}
+.history-drawer.open { transform: translateX(0); visibility: visible; }
+.history-item { font-size: 10px; padding: 15px; border: 1px solid #111; cursor: pointer; color: #444; background: #050505; margin-bottom: 10px; }
+.history-item:hover { color: white; border-color: var(--toxic-yellow); }
+
+/* REPAIRED WIPE_LOGS BUTTON */
+#clear-history { 
+    margin-top: auto; width: 100%; background: transparent; 
+    border: 1px solid #222; border-left: none; border-right: none;
+    color: #444; font-size: 10px; padding: 15px 0; cursor: pointer; letter-spacing: 2px;
+}
+#clear-history:hover { color: var(--crimson); border-color: var(--crimson); background: rgba(255, 0, 60, 0.05); }
+
+/* SYSTEM NOTIFICATION POPUP */
+.notification-container {
+    position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 320px; background: #111; border: 1px solid var(--neon-green);
+    z-index: 10000; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+.notification-container.show { top: 30px; }
+.notif-bar { position: absolute; bottom: 0; left: 0; height: 2px; width: 0%; background: var(--neon-green); }
+.show .notif-bar { animation: progress 3s linear forwards; }
+@keyframes progress { from { width: 0%; } to { width: 100%; } }
+
+/* STATES */
+.thinking .core-brain { background: var(--crimson); box-shadow: 0 0 100px var(--crimson); transform: scale(1.4); animation: shake 0.1s infinite; }
+@keyframes shake { 0% { transform: scale(1.4) translate(1px, 1px); } 50% { transform: scale(1.4) translate(-1px, -1px); } 100% { transform: scale(1.4) translate(1px, -1px); } }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #1a1a1a; }

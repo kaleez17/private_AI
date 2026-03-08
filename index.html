@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUTTY | NEURAL CORE PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sys-notification" class="notification-container">
+        <div class="notif-content">
+            <span class="notif-icon">⚠</span>
+            <span id="notif-msg">SYSTEM_READY</span>
+        </div>
+        <div class="notif-bar"></div>
+    </div>
+
+    <div class="ai-viewport" id="viewport">
+        <div class="core-container" id="ai-core">
+            <div class="core-ring"></div>
+            <div class="core-ring secondary"></div>
+            <div class="core-brain" id="brain-node"></div>
+            <div class="voice-wave" id="wave-1"></div>
+            <div class="voice-wave" id="wave-2"></div>
+        </div>
+
+        <div class="interface-overlay">
+            <main class="main-container">
+                <header class="header">
+                    <div class="header-left">
+                        <h1 class="glitch-text" data-text="KUTTY_CORE_V.04">KUTTY_CORE_V.04</h1>
+                        <p class="status">NEURAL_LINK: <span id="model-status">ACTIVE_ENCRYPTION</span></p>
+                    </div>
+                    <div class="header-right">
+                        <div class="ram-meter">RAM_ALLOCATION: 8GB_STABLE</div>
+                    </div>
+                </header>
+
+                <section id="chat-box" class="chat-feed"></section>
+
+                <footer class="input-area">
+                    <div class="input-wrapper">
+                        <div class="terminal-prefix">ROOT@KUTTY_AI:~$</div>
+                        <input type="text" id="user-input" placeholder="Inject command into the core..." autocomplete="off">
+                        <button id="execute-btn">SYNC_CORE</button>
+                    </div>
+                </footer>
+            </main>
+
+            <aside class="side-bar-right">
+                <div class="active-dot"></div>
+                <div class="sidebar-controls">
+                    <span class="label" id="history-toggle">HISTORY</span>
+                    <button id="clear-history" title="Download TXT & Wipe Browser Cache">WIPE_LOGS</button>
+                </div>
+                
+                <div id="history-panel" class="history-drawer">
+                    <div class="drawer-header">ARCHIVED_SESSIONS</div>
+                    <div id="history-content" class="history-grid"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
